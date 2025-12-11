@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% block content %}
+<!-- Start All Title Box -->
+    <div class="all-title-box">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <h2>Add Products</h2>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#">Home</a></li>
+                        <li class="breadcrumb-item active">ABOUT US</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<div class="container w-50 p-5 p-5 border border-2 shadow mt-5">
+<div class="products-box">
+    <div class="container">
+      <h2 class="text-center">You Have Searched For <span>{{query}}</span></h2>
+      {% if products %}
+              <div class="row special-list">
+
+            {% for i in products %}
+            <div class="col-lg-4 col-md-6 special-grid best-seller">
+                <div class="products-single fix">
+                    <div class="box-img-hover">
+
+                        <!-- Product Image -->
+                        <img src="{{ i.image.url }}" class="img-fluid" alt="{{ i.name }}">
+
+                        <div class="mask-icon">
+                            <ul>
+                                <li>
+                                    <a href="#" data-toggle="tooltip" data-placement="right" title="View">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" data-toggle="tooltip" data-placement="right" title="Compare">
+                                        <i class="fas fa-sync-alt"></i>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" data-toggle="tooltip" data-placement="right" title="Add to Wishlist">
+                                        <i class="far fa-heart"></i>
+                                    </a>
+                                </li>
+                            </ul>
+
+                            <!-- Details Button -->
+                            <a class="cart" href="{% url 'shop:productdetail' i.id %}">Details</a>
+                        </div>
+
+                    </div>
+
+                    <div class="why-text">
+                        <h4>{{ i.name }}</h4>
+                        <h5>{{ i.price }}</h5>
+                    </div>
+
+                </div>
+            </div>
+            {% endfor %}
+                </div>
+                {% else %}
+                <h2>NO Result</h2>
+                {% endif %}
+
+    </div>
+</div>
+
+</div>
+{% endblock %}
+
